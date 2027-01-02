@@ -282,6 +282,8 @@ and the models above a snapshot it reads still need one cron and time zone.
   at a time, for example with a single slot in Airflow's `default_pool`.
 - **A project that also runs its snapshots in a DAG of its own runs them twice.**
   Drop that DAG, or keep in it only the snapshots that no scheduled model reads.
+  If one you keep reads a snapshot that now has a task, run it after the DAG that
+  updates that snapshot: nothing else orders the two.
 - **No DAG loads a seed.** Run `dbt seed` once before the first run, and again
   when its CSV changes.
 
